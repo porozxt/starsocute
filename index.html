@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ความรักฉบับปรับปรุง ✨</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600&family=Mitr:wght@300&display=swap');
+
+:root { --gold: #ffd700; --bg-dark: #0b1120; }
+body { margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at bottom, #1e293b, #0f172a, #020617); font-family: 'Sarabun', sans-serif; color: #fff; overflow: hidden; }
+
+/* Background Effects */
+#star-container { position: fixed; inset: 0; z-index: -2; }
+.star { position: absolute; background: white; border-radius: 50%; opacity: 0.6; }
+.shooting-star { position: absolute; width: 100px; height: 2px; background: linear-gradient(90deg, rgba(255,255,255,1), transparent); transform: rotate(-45deg); animation: shoot 3s linear infinite; opacity: 0; }
+@keyframes shoot { 0% { transform: translateX(0) translateY(0) rotate(-45deg); opacity: 0; } 10% { opacity: 1; } 30% { transform: translateX(-500px) translateY(500px) rotate(-45deg); opacity: 0; } 100% { opacity: 0; } }
+
+/* Cloud Transition */
+.cloud-transition { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 200; opacity: 0; transition: opacity 2s; }
+.cloud { position: absolute; background: #fff; filter: blur(50px); border-radius: 50%; opacity: 0.8; animation: drift 12s infinite ease-in-out; }
+@keyframes drift { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(40px, -30px); } }
+
+/* Gift Boxes */
+.box { position: absolute; cursor: pointer; text-align: center; z-index: 10; transition: transform 0.2s; }
+.box:hover { transform: scale(1.05); }
+.big { width: 280px; height: 180px; background: #f43f5e; border-radius: 15px; }
+.mid { width: 220px; height: 140px; background: #8b5cf6; border-radius: 12px; }
+.small { width: 180px; height: 120px; background: #3b82f6; border-radius: 10px; }
+.ribbon-h { position: absolute; width: 100%; height: 20px; background: #fbbf24; top: 50%; transform: translateY(-50%); }
+.ribbon-v { position: absolute; width: 20px; height: 100%; background: #fbbf24; left: 50%; transform: translateX(-50%); }
+
+.cloud-speech { position: absolute; top: -80px; left: 50%; transform: translateX(-50%); background: #fff; color: #333; padding: 12px 20px; border-radius: 30px; font-weight: 600; min-width: 140px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+.cloud-speech::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 12px solid #fff; }
+
+/* Chat */
+.chat { width: 350px; max-height: 55vh; overflow-y: auto; z-index: 20; padding: 20px; scroll-behavior: smooth; margin-bottom: 60px; }
+.bubble { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 15px; margin: 10px 0; border-radius: 20px 20px 20px 5px; border: 1px solid rgba(255,255,255,0.2); animation: fadeIn 0.5s forwards; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: 0; } }
+
+/* Magic Invite */
+#magic-invite {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    text-align: center; z-index: 100; cursor: pointer;
+    animation: float 3s ease-in-out infinite;
+    background: rgba(0,0,0,0.6); padding: 30px; border-radius: 20px;
+    backdrop-filter: blur(5px); border: 1px solid var(--gold);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+}
+.magic-icon { font-size: 60px; filter: drop-shadow(0 0 10px var(--gold)); margin-bottom: 10px; }
+.magic-text { font-size: 24px; color: var(--gold); font-family: 'Mitr'; margin-bottom: 5px; text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+.magic-sub { font-size: 14px; opacity: 0.8; animation: blink 2s infinite; }
+@keyframes float { 0%,100%{transform:translate(-50%,-50%);} 50%{transform:translate(-50%,-55%);} }
+@keyframes blink { 0%,100%{opacity:0.4;} 50%{opacity:1;} }
+
+/* Tarot */
+#tarot-section { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); display: none; text-align: center; z-index: 30; }
+.shuffle-container { display: flex; gap: 10px; margin-bottom: 20px; justify-content: center;}
+.card-back { width: 60px; height: 100px; background: #1e1b4b; border: 2px solid var(--gold); border-radius: 8px; animation: shuffleAnim 0.7s infinite alternate ease-in-out; }
+@keyframes shuffleAnim { from { transform: translateY(0); } to { transform: translateY(-40px); } }
+
+.card-main { width: 260px; height: 380px; background: #1e1b4b; border: 4px double var(--gold); border-radius: 15px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; box-shadow: 0 0 40px rgba(255, 215, 0, 0.4); animation: flip 1s ease-out; }
+@keyframes flip { from { transform: rotateY(90deg) scale(0.5); } to { transform: rotateY(0) scale(1); } }
+
+/* Buttons */
+#btn-group { position: fixed; bottom: 80px; left: 0; width: 100%; display: none; justify-content: center; gap: 80px; z-index: 300; }
+.btn-love { font-size: 60px; background: none; border: none; cursor: pointer; transition: transform 0.2s; }
+.btn-love:hover { transform: scale(1.2); }
+#btn-broken { position: fixed; z-index: 1000; transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+.hidden { display: none !important; }
+#nextBtn { position: fixed; bottom: 30px; font-size: 40px; cursor: pointer; background: none; border: none; color: var(--gold); z-index: 90; }
+
+/* --- iOS Notification Style --- */
+.ios-notification {
+  position: fixed; top: -120px; left: 50%; transform: translateX(-50%);
+  width: 90%; max-width: 380px;
+  background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 18px; padding: 12px 15px; box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  display: flex; align-items: flex-start; gap: 12px; z-index: 2000;
+  transition: top 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  border: 1px solid rgba(255,255,255,0.4);
+}
+.ios-notification.show { top: 20px; }
+.notif-icon {
+  width: 38px; height: 38px; background: #34c759; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 22px; color: #fff;
+  flex-shrink: 0;
+}
+.notif-content { display: flex; flex-direction: column; flex-grow: 1; }
+.notif-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+.notif-title { font-weight: 600; font-size: 13px; color: #000; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.5px; }
+.notif-time { font-size: 11px; color: #555; }
+.notif-sender { font-weight: 600; font-size: 15px; color: #000; margin-bottom: 2px; }
+.notif-msg { font-size: 14px; color: #111; line-height: 1.3; }
+
+/* Fireworks Particle */
+.firework-particle {
+  position: fixed; width: 6px; height: 6px; border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  animation: burst 1.2s ease-out forwards;
+}
+@keyframes burst {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+}
+
+/* --- AI Feature Styles --- */
+#ai-section {
+  position: fixed; bottom: 80px; left: 0; width: 100%;
+  display: none; justify-content: center; z-index: 301;
+}
+.btn-magic {
+  font-family: 'Mitr', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white; border: none; padding: 12px 24px;
+  border-radius: 30px; font-size: 18px; cursor: pointer;
+  box-shadow: 0 4px 15px rgba(118, 75, 162, 0.4);
+  transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;
+}
+.btn-magic:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(118, 75, 162, 0.6); }
+
+.ai-modal {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 85%; max-width: 400px; background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px;
+  padding: 30px; text-align: center; z-index: 4000; display: none;
+  box-shadow: 0 0 50px rgba(100, 100, 255, 0.2);
+  backdrop-filter: blur(15px);
+}
+.ai-modal.show { display: block; animation: fadeIn 0.5s; }
+.ai-text {
+  font-size: 18px; line-height: 1.6; color: #e2e8f0; margin: 20px 0;
+  font-family: 'Sarabun', sans-serif; min-height: 60px;
+}
+.ai-title { color: var(--gold); font-family: 'Mitr'; font-size: 22px; margin-bottom: 10px; }
+.close-ai {
+  background: rgba(255,255,255,0.1); border: none; color: #fff;
+  padding: 8px 20px; border-radius: 15px; cursor: pointer; margin-top: 15px;
+}
+.loading-dots:after {
+  content: '.'; animation: dots 1.5s steps(5, end) infinite;
+}
+@keyframes dots { 0%, 20% { content: '.'; } 40% { content: '..'; } 60% { content: '...'; } 100% { content: ''; } }
+
+</style>
+</head>
+<body>
+
+<div id="star-container"></div>
+
+<div class="cloud-transition" id="cloudOverlay">
+  <div class="cloud" style="width:400px;height:300px;top:10%;left:-5%;"></div>
+  <div class="cloud" style="width:550px;height:400px;top:30%;right:-10%;"></div>
+  <div class="cloud" style="width:500px;height:350px;bottom:-5%;left:15%;"></div>
+</div>
+
+<!-- Notification Box -->
+<div class="ios-notification" id="iosNotification">
+  <div class="notif-icon">💬</div>
+  <div class="notif-content">
+    <div class="notif-header">
+      <span class="notif-title">MESSAGES</span>
+      <span class="notif-time">now</span>
+    </div>
+    <div class="notif-sender">นายพระจันทร์</div>
+    <div class="notif-msg">ดาวตกแล้วขอพรสิ เค้ารักเธอนะ 🌠</div>
+  </div>
+</div>
+
+<div class="box big" id="b1">
+  <div class="ribbon-h"></div><div class="ribbon-v"></div>
+  <div class="cloud-speech">ส่งถึงคุณ 🎁</div>
+</div>
+
+<div class="box mid hidden" id="b2">
+  <div class="ribbon-h"></div><div class="ribbon-v"></div>
+  <div class="cloud-speech">ว่าไง เราเอง ☁️</div>
+</div>
+
+<div class="box small hidden" id="b3">
+  <div class="ribbon-h"></div><div class="ribbon-v"></div>
+  <div class="cloud-speech">เรามีอะไรจะบอก... ✨</div>
+</div>
+
+<div class="chat hidden" id="chat"></div>
+<button id="nextBtn" class="hidden">⭐</button>
+
+<div id="magic-invite" class="hidden">
+    <div class="magic-icon">🎴</div>
+    <div class="magic-text">เปิดไพ่ดูหน่อยได้ไหม?</div>
+    <div class="magic-sub">(แตะเพื่อทำนาย)</div>
+</div>
+
+<div id="tarot-section">
+  <div id="shuffling" class="shuffle-container">
+    <div class="card-back" style="animation-delay: 0s"></div>
+    <div class="card-back" style="animation-delay: 0.15s"></div>
+    <div class="card-back" style="animation-delay: 0.3s"></div>
+    <div class="card-back" style="animation-delay: 0.45s"></div>
+  </div>
+  <div id="card-result" class="hidden">
+    <div class="card-main">
+      <div style="font-size: 60px; margin-bottom: 20px;">🔮</div>
+      <h2 style="color:var(--gold); font-family: 'Mitr'; text-align:center;">ความรักครั้งเก่า<br>ฉบับปรับปรุง</h2>
+      <p style="font-size: 22px;">ลองกลับมาคบกันไหม ❤️</p>
+    </div>
+  </div>
+</div>
+
+<div id="btn-group">
+  <button class="btn-love" id="loveBtn">💗</button>
+  <button class="btn-love" id="btn-broken">💔</button>
+</div>
+
+<!-- AI Button Section -->
+<div id="ai-section">
+  <button class="btn-magic" id="aiBtn">ฟังเสียงจากดวงดาว 🌠</button>
+</div>
+
+<!-- AI Result Modal -->
+<div class="ai-modal" id="aiModal">
+  <div class="ai-title">✨ คำทำนายจากดวงดาว</div>
+  <div class="ai-text" id="aiContent">กำลังเชื่อมต่อกับท้องฟ้า<span class="loading-dots"></span></div>
+  <button class="close-ai" onclick="document.getElementById('aiModal').classList.remove('show')">ปิด</button>
+</div>
+
+<script>
+const apiKey = ""; // API Key will be injected by the environment
+const b1=document.getElementById('b1'), b2=document.getElementById('b2'), b3=document.getElementById('b3');
+const chat=document.getElementById('chat'), nextBtn=document.getElementById('nextBtn');
+const cloudOverlay=document.getElementById('cloudOverlay');
+const magicInvite=document.getElementById('magic-invite');
+const tarotSec=document.getElementById('tarot-section');
+const shuffling=document.getElementById('shuffling'), result=document.getElementById('card-result');
+const btnGroup=document.getElementById('btn-group'), btnBroken=document.getElementById('btn-broken');
+const notif = document.getElementById('iosNotification');
+const aiSection = document.getElementById('ai-section');
+const aiBtn = document.getElementById('aiBtn');
+const aiModal = document.getElementById('aiModal');
+const aiContent = document.getElementById('aiContent');
+
+// Sound Notification
+const notifSound = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-software-interface-start-2574.mp3');
+
+// Stars
+setInterval(() => {
+  createShootingStar();
+}, 2500);
+
+function createShootingStar() {
+  const s = document.createElement('div');
+  s.className = 'shooting-star';
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.top = Math.random() * 50 + 'vh';
+  s.style.animationDuration = (Math.random() * 2 + 2) + 's';
+  document.getElementById('star-container').appendChild(s);
+  setTimeout(() => s.remove(), 4000);
+}
+
+for(let i=0; i<100; i++){
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.style.width = star.style.height = Math.random() * 3 + 'px';
+  star.style.left = Math.random() * 100 + 'vw';
+  star.style.top = Math.random() * 100 + 'vh';
+  document.getElementById('star-container').appendChild(star);
+}
+
+// Sequence
+b1.onclick = () => { b1.classList.add('hidden'); b2.classList.remove('hidden'); }
+b2.onclick = () => { b2.classList.add('hidden'); b3.classList.remove('hidden'); }
+b3.onclick = () => {
+  cloudOverlay.style.opacity = "1"; 
+  setTimeout(() => {
+    b3.classList.add('hidden');
+    chat.classList.remove('hidden');
+    nextBtn.classList.remove('hidden');
+    cloudOverlay.style.opacity = "0"; 
+    showNext();
+  }, 2200); 
+}
+
+const lines = [
+  "จำได้ไหม... ตรงนี้ที่เราเคยคุยกัน 🌙",
+  "ขอโทษที่เคยทำให้เสียใจนะ",
+  "ที่ผ่านมาเราแย่มากที่ทำเธอร้องไห้ ",
+  "เราจะปรับปรุงตัวเองให้ดีขึ้น",
+  "เพราะไม่อยากเสียเธอไปจริงๆ",
+  "คืนนี้ดาวตกเยอะเลย... เราอธิษฐานถึงเธอด้วยนะ ✨"
+];
+
+let step = 0;
+nextBtn.onclick = showNext;
+
+function showNext() {
+  if(step < lines.length) {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    b.textContent = lines[step];
+    chat.appendChild(b);
+    chat.scrollTop = chat.scrollHeight;
+    step++;
+  } else {
+    chat.classList.add('hidden');
+    nextBtn.classList.add('hidden');
+    magicInvite.classList.remove('hidden');
+  }
+}
+
+magicInvite.onclick = () => {
+    magicInvite.classList.add('hidden');
+    startTarot();
+}
+
+function startTarot() {
+  tarotSec.style.display = "block";
+  setTimeout(() => {
+    shuffling.classList.add('hidden');
+    result.classList.remove('hidden');
+    const startX = window.innerWidth / 2 + 40;
+    const startY = window.innerHeight - 140;
+    btnBroken.style.left = startX + 'px';
+    btnBroken.style.top = startY + 'px';
+    btnGroup.style.display = "flex";
+  }, 3000);
+}
+
+// Broken Heart Logic
+function escape() {
+  const newX = Math.random() * (window.innerWidth - 150) + 50;
+  const newY = Math.random() * (window.innerHeight - 150) + 50;
+  btnBroken.style.left = newX + 'px';
+  btnBroken.style.top = newY + 'px';
+}
+btnBroken.addEventListener('mouseover', escape);
+btnBroken.addEventListener('touchstart', (e) => { e.preventDefault(); escape(); });
+
+// === FINAL EFFECT WHEN LOVE BTN CLICKED ===
+document.getElementById('loveBtn').onclick = () => {
+  notifSound.play().catch(e=>console.log("Audio need interaction"));
+  notif.classList.add('show');
+  fireworkExplosion();
+  
+  // Hide love/break buttons
+  btnGroup.style.display = "none";
+  
+  // Show AI Button after a short delay
+  setTimeout(() => {
+    aiSection.style.display = "flex";
+  }, 2000);
+
+  let count = 0;
+  const barrage = setInterval(() => {
+    createShootingStar();
+    count++;
+    if(count > 10) clearInterval(barrage);
+  }, 300);
+};
+
+// === GEMINI AI LOGIC ===
+aiBtn.onclick = async () => {
+  aiModal.classList.add('show');
+  aiContent.innerHTML = 'กำลังเชื่อมต่อกับท้องฟ้า<span class="loading-dots"></span>';
+  
+  const systemPrompt = "You are a romantic muse. Write a short, touching love message (max 3 lines) in Thai. Compare love to stars, sky, or the universe. Tone: Sweet, reconciliation, hopeful.";
+  const userQuery = "ขอข้อความซึ้งๆให้แฟน";
+
+  try {
+    const response = await callGeminiAPI(systemPrompt, userQuery);
+    aiContent.innerHTML = response;
+  } catch (error) {
+    aiContent.innerHTML = "หันมาเมื่อไหร่เธอก็จะยังมีเค้าอยู่ข้างๆเธอนะ...  ✨";
+    console.error(error);
+  }
+};
+
+async function callGeminiAPI(systemPrompt, userQuery) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+  
+  const payload = {
+    contents: [{ parts: [{ text: userQuery }] }],
+    systemInstruction: { parts: [{ text: systemPrompt }] }
+  };
+
+  const maxRetries = 5;
+  const backoff = [1000, 2000, 4000, 8000, 16000];
+
+  for (let i = 0; i < maxRetries; i++) {
+    try {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      
+      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+      
+      const data = await response.json();
+      const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      
+      if (text) return text;
+      throw new Error("No text in response");
+      
+    } catch (error) {
+      if (i === maxRetries - 1) throw error;
+      await new Promise(resolve => setTimeout(resolve, backoff[i]));
+    }
+  }
+}
+
+function fireworkExplosion() {
+  const colors = ['#ff0000', '#ffd700', '#ff00ff', '#00ffff', '#ffffff'];
+  
+  for(let i=0; i<50; i++) {
+    const f = document.createElement('div');
+    f.className = 'firework-particle';
+    f.style.left = '50%';
+    f.style.top = '50%';
+    
+    const angle = Math.random() * Math.PI * 2;
+    const velocity = Math.random() * 200 + 50; 
+    const tx = Math.cos(angle) * velocity;
+    const ty = Math.sin(angle) * velocity;
+    
+    f.style.setProperty('--tx', tx + 'px');
+    f.style.setProperty('--ty', ty + 'px');
+    f.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 1500);
+  }
+}
+</script>
+</body>
+</html>
